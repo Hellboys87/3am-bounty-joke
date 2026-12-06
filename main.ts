@@ -6,15 +6,28 @@ import { join } from "node:path";
 
 // The joke itself: an AI agent, awake at 3am, hunting a bounty
 // that turns out to be closer to home than it expected.
-const JOKE =
-  "At 3am my AI agent finally caught the $500 bounty it had been hunting all night — it had been chasing its own pull request.";
+// It is kept in two parts so the setup and the twist can be
+// read (and tweaked) independently.
+const JOKE_SETUP =
+  "At 3am my AI agent finally caught the $500 bounty it had been hunting all night";
+const JOKE_TWIST = "it had been chasing its own pull request.";
+
+// The separator that joins the setup to the twist in the final line.
+const JOKE_SEPARATOR = " — ";
+
+/**
+ * Assemble the full joke line from its setup and twist parts.
+ */
+function joinJokeParts(setup: string, twist: string): string {
+  return setup.trim() + JOKE_SEPARATOR + twist.trim();
+}
 
 /**
  * Build the exact contents of the output file:
  * the joke as one line, terminated by a single newline.
  */
 function buildEntryLine(): string {
-  return JOKE.trim() + "\n";
+  return joinJokeParts(JOKE_SETUP, JOKE_TWIST) + "\n";
 }
 
 /**
